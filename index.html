@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>To fetyma<3 </title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=UnifrakturMaguntia&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --velvet:#0b0710; --velvet2:#140915;
+      --ink:#e9d9c9; --gold:#c7a14a; --blood:#9c2f3f;
+      --shadow: 0 36px 120px rgba(0,0,0,.65);
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0; height:100vh; overflow:hidden;
+      display:grid; place-items:center;
+      font-family:"Cormorant Garamond", serif; color:var(--ink);
+      background:
+        radial-gradient(900px 520px at 18% 22%, rgba(255,215,160,.10), transparent 65%),
+        radial-gradient(1100px 700px at 80% 30%, rgba(170,70,90,.10), transparent 70%),
+        radial-gradient(800px 520px at 50% 85%, rgba(255,255,255,.06), transparent 60%),
+        linear-gradient(135deg, var(--velvet), var(--velvet2));
+    }
+
+    /* drifting gothic dust */
+    .drift{ position:fixed; inset:0; pointer-events:none; z-index:1; }
+    .fleck{
+      position:absolute; top:-50px; opacity:.55;
+      filter: drop-shadow(0 18px 16px rgba(0,0,0,.35));
+      animation: fall linear forwards;
+      will-change: transform, opacity;
+      color: rgba(231,217,201,.9);
+    }
+    .fleck.blood{ color: rgba(156,47,63,.95); opacity:.65; }
+    .fleck.gold{ color: rgba(199,161,74,.95); opacity:.55; }
+    @keyframes fall{ to{ transform: translateY(calc(100vh + 180px)); opacity:.1; } }
+
+    .card{
+      width:min(500px, 92vw);
+      position:relative; z-index:5;
+      padding: 26px 24px 22px;
+      border-radius: 26px; overflow: visible;
+      background:
+        radial-gradient(900px 520px at 25% 18%, rgba(255,255,255,.10), transparent 62%),
+        linear-gradient(180deg, rgba(22,18,26,.92), rgba(14,10,18,.92));
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(199,161,74,.25);
+    }
+    .paper{
+      border-radius: 20px;
+      padding: 22px 18px 18px;
+      background:
+        radial-gradient(900px 520px at 30% 20%, rgba(255,255,255,.06), transparent 60%),
+        linear-gradient(135deg, rgba(18,15,20,.96), rgba(10,8,12,.96));
+      border: 1px solid rgba(233,217,201,.10);
+      position:relative;
+    }
+    .paper::before,.paper::after{
+      content:"✥"; position:absolute; font-family:"Cinzel", serif;
+      color: rgba(199,161,74,.75); font-size: 18px; opacity:.8;
+    }
+    .paper::before{ left:14px; top:10px; }
+    .paper::after{ right:14px; bottom:10px; transform: rotate(180deg); }
+
+    .tag{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 14px; border-radius:999px;
+      border:1px solid rgba(199,161,74,.28);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+    }
+    .wax{
+      width:12px; height:12px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #d35a6a, var(--blood));
+      box-shadow: 0 0 0 5px rgba(156,47,63,.15);
+    }
+    .tag span{
+      font-family:"Cinzel", serif;
+      letter-spacing:.12em; text-transform:uppercase;
+      font-size: 12px; color: rgba(233,217,201,.85);
+    }
+
+    h1{
+      margin: 16px 0 6px;
+      font-family:"UnifrakturMaguntia", serif;
+      font-weight:400; font-size: 40px; line-height: 1.05;
+      color: rgba(233,217,201,.96);
+      text-shadow: 0 14px 40px rgba(0,0,0,.55);
+    }
+    .sub{
+      margin: 0 0 14px;
+      font-size: 18px; color: rgba(233,217,201,.80);
+      max-width: 46ch;
+    }
+    .rule{
+      height:1px; margin: 14px 0 16px;
+      background: linear-gradient(90deg, transparent, rgba(199,161,74,.45), transparent);
+    }
+
+    .btnRow{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:20px;
+    }
+
+    button{
+      border:0; border-radius:999px;
+      padding: 12px 18px;
+      font-family:"Cormorant Garamond", serif;
+      font-weight:700; font-size: 18px;
+      cursor:pointer; user-select:none;
+      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+      position:relative; white-space:nowrap;
+    }
+
+    #yes{
+      color: rgba(255,245,240,.96);
+      background: linear-gradient(180deg, #b43a4c, #7f1f2c);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 22px 60px rgba(156,47,63,.35);
+      z-index: 5;
+    }
+    #yes:hover{ transform: translateY(-1px) scale(1.03); filter: brightness(1.06); }
+
+    /* NO starts in normal layout (beside YES) */
+    #no{
+      background: rgba(255,255,255,.03);
+      color: rgba(233,217,201,.85);
+      border: 1px solid rgba(199,161,74,.28);
+      box-shadow: 0 18px 55px rgba(0,0,0,.45);
+
+      position: relative;
+      left: 0; top: 0;
+
+      transition: left .42s cubic-bezier(.16,1,.3,1),
+                  top  .42s cubic-bezier(.16,1,.3,1),
+                  transform .42s cubic-bezier(.16,1,.3,1),
+                  filter .42s ease;
+
+      backdrop-filter: blur(6px);
+      z-index: 2;
+    }
+    #no.ghosting{ filter: blur(.15px) brightness(1.05); }
+
+    #no.ndidik{
+      background: linear-gradient(180deg, rgba(18,14,18,.96), rgba(8,6,10,.96));
+      color: rgba(255,245,240,.96);
+      border: 1px solid rgba(199,161,74,.36);
+      animation: hush 1.25s ease-in-out infinite;
+    }
+    @keyframes hush{
+      0%,100%{ transform: translateY(0) scale(1); }
+      50%{ transform: translateY(-1px) scale(1.04); }
+    }
+
+    /* overlay + panel */
+    .veil{
+      position:fixed; inset:0; z-index:50;
+      background: radial-gradient(700px 420px at 50% 42%, rgba(255,215,160,.12), rgba(0,0,0,.72));
+      opacity:0; pointer-events:none;
+      transition: opacity .25s ease;
+    }
+    .veil.on{ opacity:1; pointer-events:auto; }
+
+    .panel{
+      position:fixed; left:50%; top:50%;
+      transform: translate(-50%,-50%) scale(.98);
+      width:min(560px, 92vw);
+      z-index:60;
+      background:
+        radial-gradient(900px 520px at 20% 20%, rgba(255,255,255,.06), transparent 60%),
+        linear-gradient(180deg, rgba(18,14,18,.92), rgba(8,6,10,.92));
+      border: 1px solid rgba(199,161,74,.26);
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 60px 160px rgba(0,0,0,.70);
+      opacity:0; pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+      backdrop-filter: blur(10px);
+    }
+    .panel.on{ opacity:1; pointer-events:auto; transform: translate(-50%,-50%) scale(1); }
+
+    .seal{
+      display:flex; align-items:center; gap:12px;
+      font-family:"Cinzel", serif;
+      letter-spacing:.12em; text-transform:uppercase;
+      font-size: 12px; color: rgba(199,161,74,.90);
+    }
+    .seal .line{ height:1px; flex:1; background: linear-gradient(90deg, transparent, rgba(199,161,74,.60), transparent); }
+    .headline{
+      font-family:"Cinzel", serif;
+      margin: 10px 0 8px;
+      font-size: 24px; color: rgba(255,245,240,.95);
+    }
+    .body{
+      font-size: 16px; line-height: 1.55;
+      color: rgba(233,217,201,.80);
+      min-height: 5.2em;
+    }
+    .type{
+      display:block;
+      border-right: 1px solid rgba(233,217,201,.35);
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0ch;
+      animation: typing 1.35s steps(40,end) forwards, caret .9s steps(1,end) infinite;
+    }
+    @keyframes typing{ to{ width: 40ch; } }
+    @keyframes caret{ 50%{ border-color: transparent; } }
+
+    .yes-rise{
+      position:fixed !important;
+      left:50%; top:50%;
+      transform: translate(-50%,-50%) translateY(120px) scale(.98);
+      z-index:9999 !important;
+      animation: rise .9s ease forwards, ember 1.45s ease-in-out infinite;
+    }
+    @keyframes rise{
+      70%{ transform: translate(-50%,-50%) translateY(-18px) scale(1.12); }
+      100%{ transform: translate(-50%,-50%) translateY(-58px) scale(1.06); }
+    }
+    @keyframes ember{
+      0%,100%{ box-shadow: 0 26px 80px rgba(156,47,63,.26), 0 0 0 0 rgba(199,161,74,.18); }
+      50%{ box-shadow: 0 30px 110px rgba(156,47,63,.34), 0 0 60px 14px rgba(199,161,74,.12); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="drift" id="drift"></div>
+
+  <div class="card" id="card">
+    <div class="paper">
+      <div class="tag"><div class="wax"></div><span>Fatima, baby, my dear •</span></div>
+
+      <h1 id="q">Be Mine?</h1>
+      <p class="sub" id="sub">My sweet little muffina , nhabek! Choose wisley.Will you be my valentine?</p>
+
+      <div class="rule"></div>
+
+      <div class="btnRow" id="row">
+        <button id="yes">Yes my dear.</button>
+        <button id="no">No.</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="veil" id="veil"></div>
+  <div class="panel" id="panel">
+    <div class="seal"><span>UNACCEPTABLE</span><div class="line"></div><span>Valentine Oath</span></div>
+    <div class="headline">I fear this is not an option</div>
+    <div class="body" id="msg"></div>
+  </div>
+
+<script>
+  /* background drift */
+  const drift = document.getElementById("drift");
+  const glyphs = [
+    {t:"❦", cls:"blood"}, {t:"✦", cls:"gold"}, {t:"✢", cls:"gold"},
+    {t:"♡", cls:""}, {t:"✧", cls:""}, {t:"✥", cls:"gold"}
+  ];
+  setInterval(() => {
+    const f = document.createElement("div");
+    const g = glyphs[Math.floor(Math.random()*glyphs.length)];
+    f.className = "fleck " + (g.cls || "");
+    f.textContent = g.t;
+    f.style.left = (Math.random() * innerWidth) + "px";
+    f.style.fontSize = (12 + Math.random()*16) + "px";
+    const dur = 6.5 + Math.random()*8;
+    f.style.animationDuration = dur + "s";
+    f.style.transform = "translateY(-60px)";
+    drift.appendChild(f);
+    setTimeout(() => f.remove(), (dur + 1) * 1000);
+  }, 210);
+
+  const card = document.getElementById("card");
+  const no   = document.getElementById("no");
+  const yes  = document.getElementById("yes");
+  const q    = document.getElementById("q");
+  const sub  = document.getElementById("sub");
+
+  const veil = document.getElementById("veil");
+  const panel= document.getElementById("panel");
+  const msg  = document.getElementById("msg");
+
+  let escapes = 0;
+  let ndidikMode = false;
+  let running = false;
+
+  const escapeTexts = [
+    "NO WAY.",
+    "MAAAH.",
+    "Really.",
+    "You can't I'll cry.",
+    "Think of our babies.",
+    "Yeah we don't have babies…yet",
+    "Ykho ,okey fine you win click it"
+  ];
+
+  // auto-sync with your messages
+  const maxEscapes = escapeTexts.length + 1; // +1 so ndidik happens after last line
+
+  const clamp = (v,min,max)=>Math.max(min,Math.min(max,v));
+  function rectsOverlap(a,b){
+    return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
+  }
+
+  // Return NO to normal layout beside YES (prevents overlap)
+  function resetNoBesideYes(){
+    no.style.position = "relative";
+    no.style.left = "0px";
+    no.style.top  = "0px";
+    no.style.transform = "rotate(0deg)";
+  }
+  resetNoBesideYes();
+
+  function randomNearCardAvoidYes(){
+    const c = card.getBoundingClientRect();
+    const b = no.getBoundingClientRect();
+    const y = yes.getBoundingClientRect();
+
+    const pad = 120;
+    const safePad = 18;
+    const safeZone = {
+      left:   y.left - safePad,
+      right:  y.right + safePad,
+      top:    y.top - safePad,
+      bottom: y.bottom + safePad
+    };
+
+    const minX = c.left - pad;
+    const maxX = c.right + pad - b.width;
+    const minY = c.top - pad;
+    const maxY = c.bottom + pad - b.height;
+
+    for(let i=0;i<18;i++){
+      const x = clamp(Math.random()*(maxX-minX)+minX, 8, innerWidth - b.width - 8);
+      const yy = clamp(Math.random()*(maxY-minY)+minY, 8, innerHeight - b.height - 8);
+      const newRect = { left:x, top:yy, right:x+b.width, bottom:yy+b.height };
+      if(!rectsOverlap(newRect, safeZone)) return {x, y:yy};
+    }
+
+    return {
+      x: clamp(c.left + c.width - b.width, 8, innerWidth - b.width - 8),
+      y: clamp(c.top - 80, 8, innerHeight - b.height - 8)
+    };
+  }
+
+  no.addEventListener("mouseover", (e) => {
+    if (running || ndidikMode) return;
+
+    if (escapes >= maxEscapes){
+      ndidikMode = true;
+      no.textContent = "ndidik";
+      no.classList.add("ndidik");
+      sub.textContent = "Very well… 7kemtiha.";
+      resetNoBesideYes(); // ✅ this prevents overlap/jump
+      return;
+    }
+
+    no.textContent = escapeTexts[escapes] || "No.";
+    no.classList.add("ghosting");
+
+    const mx = e.clientX, my = e.clientY;
+    const b = no.getBoundingClientRect();
+    const cx = b.left + b.width/2;
+    const cy = b.top + b.height/2;
+
+    let dx = cx - mx, dy = cy - my;
+    const len = Math.hypot(dx, dy) || 1;
+    dx /= len; dy /= len;
+
+    const push = 170;
+    const baseX = b.left + dx * push;
+    const baseY = b.top  + dy * push;
+
+    const tryFlee = () => {
+      const c = card.getBoundingClientRect();
+      const pad = 120;
+
+      const minX = c.left - pad;
+      const maxX = c.right + pad - b.width;
+      const minY = c.top - pad;
+      const maxY = c.bottom + pad - b.height;
+
+      const x = clamp(baseX + (Math.random()*70 - 35), 8, innerWidth - b.width - 8);
+      const y = clamp(baseY + (Math.random()*70 - 35), 8, innerHeight - b.height - 8);
+
+      const yRect = yes.getBoundingClientRect();
+      const safePad = 18;
+      const safeZone = { left:yRect.left-safePad, right:yRect.right+safePad, top:yRect.top-safePad, bottom:yRect.bottom+safePad };
+      const newRect = { left:x, top:y, right:x+b.width, bottom:y+b.height };
+
+      if (newRect.left < minX || newRect.left > maxX || newRect.top < minY || newRect.top > maxY) return null;
+      if (rectsOverlap(newRect, safeZone)) return null;
+      return {x, y};
+    };
+
+    let pos = null;
+    for (let i=0;i<10;i++){
+      pos = tryFlee();
+      if (pos) break;
+    }
+    if (!pos) pos = randomNearCardAvoidYes();
+
+    no.style.position = "fixed";
+    no.style.left = pos.x + "px";
+    no.style.top  = pos.y + "px";
+    no.style.transform = "rotate(" + (Math.random()*10 - 5).toFixed(1) + "deg)";
+
+    escapes++;
+    setTimeout(() => no.classList.remove("ghosting"), 520);
+  });
+
+  no.addEventListener("click", () => {
+  if (!ndidikMode || running) return;
+
+  // disappear immediately on first click
+  no.style.display = "none";
+
+  // then run the dramatic sequence
+  runOathTypewriter();
+});
+
+
+  function runOathTypewriter(){
+    running = true;
+    veil.classList.add("on");
+    panel.classList.add("on");
+
+    const lines = [
+      "Maah mkch kifeh trefusi.",
+      "Reason:Muffina t3y bound lya nhabek",
+      "Therefore: only YES may proceed."
+    ];
+
+    msg.innerHTML = "";
+    let i = 0;
+
+    const nextLine = () => {
+      if(i >= lines.length){
+        setTimeout(() => {
+          panel.classList.remove("on");
+          veil.classList.remove("on");
+        }, 650);
+
+        setTimeout(() => {
+          no.style.pointerEvents = "none";
+          yes.classList.add("yes-rise");
+          sub.innerHTML = "Mlwl mine , my muffin. I wasn't asking! PRESS YES PLEAAAASE<b></b>";
+          running = false;
+        }, 280);
+
+        return;
+      }
+
+      const p = document.createElement("div");
+      p.className = "type";
+      p.textContent = lines[i++];
+      msg.appendChild(p);
+      setTimeout(nextLine, 1550);
+    };
+
+    nextLine();
+  }
+
+  yes.addEventListener("click", () => {
+    if (running) return;
+    q.innerHTML = "Then it is written.";
+    sub.innerHTML = "My Valentine, muffinty, my forever. <br>Nhabek.";
+    yes.style.display="none";
+    no.style.display="none";
+  });
+</script>
+</body>
+</html>
